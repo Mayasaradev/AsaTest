@@ -1,0 +1,16 @@
+{
+  "app.name": "AsaTest",
+  "nav.home": "Ana Sayfa",
+  "nav.history": "Geçmiş",
+  "nav.profile": "Profil",
+  "nav.settings": "Ayarlar",
+  "home.search_placeholder": "Paket ara...",
+  "home.add_package": "Paket Ekle",
+  "btn.back": "Geri",
+  "btn.save": "Kaydet",
+  "btn.cancel": "İptal",
+  "btn.delete": "Sil",
+  "btn.confirm": "Onayla",
+  "common.yes": "Evet",
+  "common.no": "Hayır"
+}

@@ -1,0 +1,16 @@
+{
+  "app.name": "AsaTest",
+  "nav.home": "Trang chủ",
+  "nav.history": "Lịch sử",
+  "nav.profile": "Hồ sơ",
+  "nav.settings": "Cài đặt",
+  "home.search_placeholder": "Tìm gói...",
+  "home.add_package": "Thêm gói",
+  "btn.back": "Quay lại",
+  "btn.save": "Lưu",
+  "btn.cancel": "Hủy",
+  "btn.delete": "Xóa",
+  "btn.confirm": "Xác nhận",
+  "common.yes": "Có",
+  "common.no": "Không"
+}

@@ -1,0 +1,16 @@
+{
+  "app.name": "AsaTest",
+  "nav.home": "ホーム",
+  "nav.history": "履歴",
+  "nav.profile": "プロフィール",
+  "nav.settings": "設定",
+  "home.search_placeholder": "パッケージを検索...",
+  "home.add_package": "パッケージを追加",
+  "btn.back": "戻る",
+  "btn.save": "保存",
+  "btn.cancel": "キャンセル",
+  "btn.delete": "削除",
+  "btn.confirm": "確認",
+  "common.yes": "はい",
+  "common.no": "いいえ"
+}

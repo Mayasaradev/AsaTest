@@ -1,0 +1,16 @@
+{
+  "app.name": "AsaTest",
+  "nav.home": "Home",
+  "nav.history": "Cronologia",
+  "nav.profile": "Profilo",
+  "nav.settings": "Impostazioni",
+  "home.search_placeholder": "Cerca pacchetti...",
+  "home.add_package": "Aggiungi pacchetto",
+  "btn.back": "Indietro",
+  "btn.save": "Salva",
+  "btn.cancel": "Annulla",
+  "btn.delete": "Elimina",
+  "btn.confirm": "Conferma",
+  "common.yes": "Sì",
+  "common.no": "No"
+}

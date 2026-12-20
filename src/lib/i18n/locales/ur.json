@@ -1,0 +1,16 @@
+{
+  "app.name": "AsaTest",
+  "nav.home": "ہوم",
+  "nav.history": "تاریخ",
+  "nav.profile": "پروفائل",
+  "nav.settings": "ترتیبات",
+  "home.search_placeholder": "پیکج تلاش کریں...",
+  "home.add_package": "پیکج شامل کریں",
+  "btn.back": "واپس",
+  "btn.save": "محفوظ کریں",
+  "btn.cancel": "منسوخ کریں",
+  "btn.delete": "حذف کریں",
+  "btn.confirm": "تصدیق کریں",
+  "common.yes": "ہاں",
+  "common.no": "نہیں"
+}

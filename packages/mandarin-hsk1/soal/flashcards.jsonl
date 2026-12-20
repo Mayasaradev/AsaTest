@@ -1,0 +1,5 @@
+{"id":"fc1","type":"flashcard","bobot":0,"content":[],"interaction":{"front":[{"kind":"text","value":"你好"}],"back":[{"kind":"text","value":"nǐ hǎo — Halo"}]},"answer":{}}
+{"id":"fc2","type":"flashcard","bobot":0,"content":[],"interaction":{"front":[{"kind":"text","value":"谢谢"}],"back":[{"kind":"text","value":"xièxie — Terima kasih"}]},"answer":{}}
+{"id":"fc3","type":"flashcard","bobot":0,"content":[],"interaction":{"front":[{"kind":"text","value":"学习"}],"back":[{"kind":"text","value":"xuéxí — Belajar"}]},"answer":{}}
+{"id":"fc4","type":"flashcard","bobot":0,"content":[],"interaction":{"front":[{"kind":"text","value":"朋友"}],"back":[{"kind":"text","value":"péngyou — Teman"}]},"answer":{}}
+{"id":"fc5","type":"flashcard","bobot":0,"content":[],"interaction":{"front":[{"kind":"text","value":"老师"}],"back":[{"kind":"text","value":"lǎoshī — Guru"}]},"answer":{}}

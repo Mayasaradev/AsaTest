@@ -1,0 +1,16 @@
+{
+  "app.name": "AsaTest",
+  "nav.home": "Главная",
+  "nav.history": "История",
+  "nav.profile": "Профиль",
+  "nav.settings": "Настройки",
+  "home.search_placeholder": "Поиск пакетов...",
+  "home.add_package": "Добавить пакет",
+  "btn.back": "Назад",
+  "btn.save": "Сохранить",
+  "btn.cancel": "Отмена",
+  "btn.delete": "Удалить",
+  "btn.confirm": "Подтвердить",
+  "common.yes": "Да",
+  "common.no": "Нет"
+}

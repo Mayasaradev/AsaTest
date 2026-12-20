@@ -1,0 +1,30 @@
+[package]
+name = "asatest"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Aplikasi latihan soal offline dengan dukungan paket JSONL"
+rust-version = "1.94"
+
+[lib]
+name = "asatest_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2.13.1", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+jiff = { workspace = true }
+rusqlite = { version = "0.44", features = ["bundled"] }
+tempfile = "3"
+rust-core = { path = "../rust-core" }
+reqwest = { version = "0.12", features = ["rustls-tls", "json", "multipart"], default-features = false }
+tiny_http = "0.12"
+url = "2"

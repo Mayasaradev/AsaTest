@@ -1,0 +1,16 @@
+{
+  "app.name": "AsaTest",
+  "nav.home": "Home",
+  "nav.history": "Kasaysayan",
+  "nav.profile": "Profile",
+  "nav.settings": "Mga Setting",
+  "home.search_placeholder": "Maghanap ng package...",
+  "home.add_package": "Magdagdag ng Package",
+  "btn.back": "Bumalik",
+  "btn.save": "I-save",
+  "btn.cancel": "Kanselahin",
+  "btn.delete": "Tanggalin",
+  "btn.confirm": "Kumpirmahin",
+  "common.yes": "Oo",
+  "common.no": "Hindi"
+}

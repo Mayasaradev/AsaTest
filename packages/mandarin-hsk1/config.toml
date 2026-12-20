@@ -1,0 +1,30 @@
+[package]
+id = "mandarin-hsk1"
+nama = "Bahasa Mandarin HSK 1"
+versi = "1.0.0"
+tipe = "materi"
+bahasa = "id"
+deskripsi = "Paket belajar Mandarin dasar dengan 8 tipe soal"
+tags = ["hsk1", "mandarin", "pemula"]
+
+[author]
+nama = "AsaTest Demo"
+github = "asatest-demo"
+
+[crypto]
+BTC = "bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh"
+
+[[alur]]
+jenis = "materi"
+path = "materi/pengenalan.md"
+title = "Pengenalan"
+
+[[alur]]
+jenis = "soal"
+path = "soal/flashcards.jsonl"
+title = "Flashcard Kosakata"
+
+[[alur]]
+jenis = "soal"
+path = "soal/bab1.jsonl"
+title = "Latihan Bab 1 (8 tipe)"

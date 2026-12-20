@@ -1,0 +1,16 @@
+{
+  "app.name": "AsaTest",
+  "nav.home": "หน้าแรก",
+  "nav.history": "ประวัติ",
+  "nav.profile": "โปรไฟล์",
+  "nav.settings": "การตั้งค่า",
+  "home.search_placeholder": "ค้นหาแพ็กเกจ...",
+  "home.add_package": "เพิ่มแพ็กเกจ",
+  "btn.back": "กลับ",
+  "btn.save": "บันทึก",
+  "btn.cancel": "ยกเลิก",
+  "btn.delete": "ลบ",
+  "btn.confirm": "ยืนยัน",
+  "common.yes": "ใช่",
+  "common.no": "ไม่"
+}

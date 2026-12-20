@@ -1,0 +1,16 @@
+{
+  "app.name": "AsaTest",
+  "nav.home": "الرئيسية",
+  "nav.history": "السجل",
+  "nav.profile": "الملف الشخصي",
+  "nav.settings": "الإعدادات",
+  "home.search_placeholder": "ابحث عن الحزم...",
+  "home.add_package": "إضافة حزمة",
+  "btn.back": "رجوع",
+  "btn.save": "حفظ",
+  "btn.cancel": "إلغاء",
+  "btn.delete": "حذف",
+  "btn.confirm": "تأكيد",
+  "common.yes": "نعم",
+  "common.no": "لا"
+}

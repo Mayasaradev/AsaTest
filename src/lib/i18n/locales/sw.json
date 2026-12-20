@@ -1,0 +1,16 @@
+{
+  "app.name": "AsaTest",
+  "nav.home": "Nyumbani",
+  "nav.history": "Historia",
+  "nav.profile": "Wasifu",
+  "nav.settings": "Mipangilio",
+  "home.search_placeholder": "Tafuta vifurushi...",
+  "home.add_package": "Ongeza Kifurushi",
+  "btn.back": "Rudi",
+  "btn.save": "Hifadhi",
+  "btn.cancel": "Ghairi",
+  "btn.delete": "Futa",
+  "btn.confirm": "Thibitisha",
+  "common.yes": "Ndiyo",
+  "common.no": "Hapana"
+}
