@@ -87,7 +87,7 @@ pub fn backup_all(app: AppHandle, state: State<AppState>) -> Result<Vec<u8>, Str
 
         // Add packages folder recursively
         if packages_dir.exists() {
-            add_dir(&packages_dir, &packages_dir, "packages", &mut writer, opts)?;
+            add_dir(&packages_dir, "packages", &mut writer, opts)?;
         }
 
         writer.finish().map_err(|e| e.to_string())?;
