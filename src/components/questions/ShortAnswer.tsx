@@ -5,7 +5,6 @@ export function ShortAnswer({
   question,
   userAnswer,
   submitted,
-  isCorrect,
   onChange,
   onSubmit,
   disabled,

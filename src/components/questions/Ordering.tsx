@@ -15,7 +15,6 @@ export function Ordering({
   question,
   userAnswer,
   submitted,
-  isCorrect,
   onChange,
   onSubmit,
   disabled,

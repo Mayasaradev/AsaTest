@@ -14,7 +14,6 @@ export function MultipleChoiceComplex({
   question,
   userAnswer,
   submitted,
-  isCorrect,
   onChange,
   onSubmit,
   disabled,

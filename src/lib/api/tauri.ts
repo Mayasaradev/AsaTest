@@ -114,11 +114,3 @@ export interface LicenseEntry {
   url: string | null;
 }
 
-export const backupApi = {
-  storageInfo: () => invoke<StorageInfo>('storage_info'),
-  backup: () => invoke<number[]>('backup_all'),
-  restore: (bytes: Uint8Array) =>
-    invoke<void>('restore_backup', { bytes: Array.from(bytes) }),
-  reset: () => invoke<void>('reset_app'),
-  licenses: () => invoke<LicenseEntry[]>('get_licenses'),
-};

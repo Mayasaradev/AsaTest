@@ -17,7 +17,6 @@ export function MultipleChoice({
   question,
   userAnswer,
   submitted,
-  isCorrect,
   onChange,
   onSubmit,
   disabled,

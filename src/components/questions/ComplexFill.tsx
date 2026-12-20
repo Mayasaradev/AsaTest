@@ -11,7 +11,6 @@ export function ComplexFill({
   question,
   userAnswer,
   submitted,
-  isCorrect,
   onChange,
   onSubmit,
   disabled,

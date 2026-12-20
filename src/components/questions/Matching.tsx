@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react';
 import { useEffect, useRef, useState } from 'react';
 import type { ContentBlock } from '../../lib/types';
 import type { QuestionProps } from './types';
@@ -15,7 +16,6 @@ export function Matching({
   question,
   userAnswer,
   submitted,
-  isCorrect,
   onChange,
   onSubmit,
   disabled,
@@ -136,7 +136,7 @@ export function Matching({
   const allPaired = left.every((l) => pairs[l.id]);
 
   // static lines
-  const lines: JSX.Element[] = [];
+  const lines: ReactElement[] = [];
   const cRect = containerRef.current?.getBoundingClientRect();
   if (cRect) {
     for (const [l, r] of Object.entries(pairs)) {

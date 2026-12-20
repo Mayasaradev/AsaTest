@@ -4,7 +4,6 @@ import settingsReducer from './slices/settingsSlice';
 import uiReducer, { pushLog } from './slices/uiSlice';
 import exerciseReducer from './slices/exerciseSlice';
 import attemptsReducer from './slices/attemptsSlice';
-import syncReducer from './slices/syncSlice';
 import editorReducer from './slices/editorSlice';
 import syncReducer2 from './slices/syncSlice';
 
