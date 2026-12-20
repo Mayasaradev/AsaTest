@@ -78,7 +78,7 @@ pub fn validate_question(q: &Question, errors: &mut Vec<ValidationError>) {
     }
 
     if let Some(d) = q.difficulty {
-        if d < 1 || d > 5 {
+        if !(1u8..=5u8).contains(&d) {
             errors.push(ValidationError::Question {
                 qid: q.id.clone(),
                 message: format!("difficulty {} di luar rentang 1-5", d),

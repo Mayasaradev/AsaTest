@@ -40,7 +40,7 @@ jobs:
           workspaces: '. → target'
 
       - name: Install frontend deps
-        run: npm install --no-audit --no-fund
+        run: npm install --no-audit --no-fund --legacy-peer-deps
 
       - name: Gen licenses
         run: node scripts/gen-licenses.mjs
@@ -89,7 +89,7 @@ jobs:
           workspaces: '. → target'
 
       - name: Install frontend deps
-        run: npm install --no-audit --no-fund
+        run: npm install --no-audit --no-fund --legacy-peer-deps
 
       - name: Gen licenses
         run: node scripts/gen-licenses.mjs

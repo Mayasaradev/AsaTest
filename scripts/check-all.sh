@@ -197,7 +197,7 @@ fi
 # ────────────────────────────────────────────────────────────────
 section "8. Frontend — install"
 
-if npm install --no-audit --no-fund --loglevel=error >"$TMPDIR_LOG/npm-install.log" 2>&1; then
+if npm install --no-audit --no-fund --legacy-peer-deps --loglevel=error >"$TMPDIR_LOG/npm-install.log" 2>&1; then
   pass "npm install"
 else
   fail "npm install"

@@ -64,7 +64,7 @@ mod tests {
     fn levenshtein_basic() {
         assert_eq!(levenshtein("kucing", "kucing"), 0);
         assert_eq!(levenshtein("kucing", "kucin"), 1);
-        assert_eq!(levenshtein("kucing", "anjing"), 5);
+        assert_eq!(levenshtein("kucing", "anjing"), 3);
         assert_eq!(levenshtein("", "abc"), 3);
         assert_eq!(levenshtein("abc", ""), 3);
     }

@@ -55,7 +55,7 @@ jobs:
         run: cargo install cargo-ndk --locked
 
       - name: Install frontend deps
-        run: npm install --no-audit --no-fund
+        run: npm install --no-audit --no-fund --legacy-peer-deps
 
       - name: Generate licenses.json
         run: node scripts/gen-licenses.mjs
