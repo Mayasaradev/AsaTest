@@ -67,14 +67,28 @@ jobs:
 
       - name: Generate icons if missing
         run: |
-          if [ -f src-tauri/icons/icon.svg ]; then
-            echo "Generating icons from SVG..."
+          if [ ! -f src-tauri/icons/icon.png ]; then
+            echo "Icons not found, generating from SVG..."
             npx tauri icon src-tauri/icons/icon.svg
           fi
-          ls -la src-tauri/icons/ | head -20
 
       - name: Build frontend (Vite)
         run: npm run build
+
+      - name: Create debug keystore
+        run: |
+          mkdir -p ~/.android
+          rm -f ~/.android/debug.keystore
+          keytool -genkeypair -v \
+            -keystore ~/.android/debug.keystore \
+            -storetype JKS \
+            -storepass android \
+            -alias androiddebugkey \
+            -keypass android \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Android Debug,O=Android,C=US" \
+            -noprompt
+          ls -la ~/.android/
 
       - name: Tauri Android init
         run: npm run tauri android init
@@ -82,18 +96,43 @@ jobs:
       - name: Tauri Android build (debug APK)
         run: npm run tauri android build --apk --debug
 
+      - name: Post-sign and verify APKs
+        run: |
+          BT=$(ls -d $ANDROID_HOME/build-tools/* 2>/dev/null | sort -V | tail -1)
+          echo "Using build-tools: $BT"
+          APKS=$(find src-tauri/gen/android/app/build/outputs/apk -name "*.apk" -type f)
+          if [ -z "$APKS" ]; then
+            echo "❌ No APKs found"
+            exit 1
+          fi
+          for apk in $APKS; do
+            echo "=== $apk ==="
+            if "$BT/apksigner" verify --print-certs "$apk" >/dev/null 2>&1; then
+              echo "  ✅ Already signed"
+            else
+              echo "  ⚠️  Not signed, signing now..."
+              "$BT/apksigner" sign \
+                --ks ~/.android/debug.keystore \
+                --ks-key-alias androiddebugkey \
+                --ks-pass pass:android \
+                --key-pass pass:android \
+                --out "${apk}.signed" "$apk"
+              mv "${apk}.signed" "$apk"
+              echo "  ✅ Signed"
+            fi
+            "$BT/apksigner" verify --print-certs "$apk"
+          done
+
       - name: List build output
         run: |
           echo "--- APK files ---"
-          find src-tauri/gen/android -name "*.apk" -type f 2>/dev/null || true
-          echo "--- Build dirs ---"
-          find src-tauri/gen/android/app/build -maxdepth 4 -type d 2>/dev/null | head -20 || true
+          find src-tauri/gen/android -name "*.apk" -type f -exec ls -lh {} \;
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: android-apk-debug
-          if-no-files-found: warn
+          if-no-files-found: error
           path: |
             src-tauri/gen/android/app/build/outputs/apk/**/*.apk
           retention-days: 30
