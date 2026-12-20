@@ -145,8 +145,13 @@ fn obtain_auth_code(state: &str) -> Result<(String, u16), String> {
                  <p>Kamu bisa menutup tab ini.</p></body></html>",
                 err
             );
-            let resp = tiny_http::Response::from_string(html)
-                .with_header(tiny_http::Header::from_bytes(&b"Content-Type"[..], &b"text/html; charset=utf-8"[..]).unwrap());
+            let resp = tiny_http::Response::from_string(html).with_header(
+                tiny_http::Header::from_bytes(
+                    &b"Content-Type"[..],
+                    &b"text/html; charset=utf-8"[..],
+                )
+                .unwrap(),
+            );
             let _ = request.respond(resp);
             return Err(format!("OAuth denied: {}", err));
         }
@@ -165,8 +170,10 @@ fn obtain_auth_code(state: &str) -> Result<(String, u16), String> {
                     <h1>✅ Berhasil</h1>\
                     <p>Kamu sudah login. Silakan tutup tab ini dan kembali ke AsaTest.</p>\
                     </body></html>";
-        let resp = tiny_http::Response::from_string(html)
-            .with_header(tiny_http::Header::from_bytes(&b"Content-Type"[..], &b"text/html; charset=utf-8"[..]).unwrap());
+        let resp = tiny_http::Response::from_string(html).with_header(
+            tiny_http::Header::from_bytes(&b"Content-Type"[..], &b"text/html; charset=utf-8"[..])
+                .unwrap(),
+        );
         let _ = request.respond(resp);
 
         return Ok((code, port));

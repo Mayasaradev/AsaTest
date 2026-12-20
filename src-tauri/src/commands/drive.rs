@@ -174,6 +174,7 @@ pub async fn download_file(access_token: &str, file_id: &str) -> Result<Vec<u8>,
 }
 
 /// Update file metadata (name).
+#[allow(dead_code)]
 pub async fn update_metadata(access_token: &str, file_id: &str, name: &str) -> Result<(), String> {
     let url = format!("{}/{}", DRIVE_FILES_URL, file_id);
     let client = reqwest::Client::new();

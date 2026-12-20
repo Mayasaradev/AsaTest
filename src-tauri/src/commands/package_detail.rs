@@ -77,6 +77,7 @@ fn map_question_row(row: &rusqlite::Row) -> rusqlite::Result<Question> {
 }
 
 #[tauri::command]
+#[allow(clippy::type_complexity)]
 pub fn get_package_detail(id: String, state: State<AppState>) -> Result<PackageDetail, String> {
     let conn = state.db.lock().map_err(|e| e.to_string())?;
 

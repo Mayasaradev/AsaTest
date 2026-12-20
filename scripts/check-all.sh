@@ -120,11 +120,7 @@ section "3. Version consistency"
 
 PKG_VER=$(node -p "require('./package.json').version" 2>/dev/null || echo "")
 TAURI_VER=$(node -p "require('./src-tauri/tauri.conf.json').version" 2>/dev/null || echo "")
-WORKSPACE_VER=$(awk '
-  /^\[workspace\.package\]/{f=1; next}
-  /^\[/{f=0}
-  f && /^version/{gsub(/[^"]*"|".*/,""); print; exit}
-' Cargo.toml 2>/dev/null || echo "")
+WORKSPACE_VER=$(grep -m1 '^version' Cargo.toml 2>/dev/null | cut -d'"' -f2)
 
 info "package.json    : ${PKG_VER:-<missing>}"
 info "tauri.conf.json : ${TAURI_VER:-<missing>}"

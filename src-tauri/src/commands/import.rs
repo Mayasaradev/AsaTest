@@ -373,9 +373,7 @@ pub fn validate_jsonl(raw: String) -> Result<serde_json::Value, String> {
                 })).collect::<Vec<_>>()
             }))
         }
-        Err(e) => {
-            errors_to_result(&e)
-        }
+        Err(e) => errors_to_result(&e),
     }
 }
 

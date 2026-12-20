@@ -97,7 +97,6 @@ pub fn backup_all(app: AppHandle, state: State<AppState>) -> Result<Vec<u8>, Str
 }
 
 fn add_dir(
-    root: &std::path::Path,
     current: &std::path::Path,
     prefix: &str,
     writer: &mut zip::ZipWriter<std::io::Cursor<&mut Vec<u8>>>,
@@ -110,7 +109,7 @@ fn add_dir(
         let rel = format!("{}/{}", prefix, name);
 
         if entry.file_type().map_err(|e| e.to_string())?.is_dir() {
-            add_dir(root, &path, &rel, writer, opts)?;
+            add_dir(&path, &rel, writer, opts)?;
         } else {
             writer.start_file(&rel, opts).map_err(|e| e.to_string())?;
             let content = std::fs::read(&path).map_err(|e| e.to_string())?;
