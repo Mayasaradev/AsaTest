@@ -31,10 +31,10 @@ fn dir_size(path: &std::path::Path) -> u64 {
 #[tauri::command]
 pub fn storage_info(app: AppHandle, state: State<AppState>) -> Result<StorageInfo, String> {
     let app_data = app.path().app_data_dir().map_err(|e| e.to_string())?;
-    let db_path = app_data.join("asatest.db");
+    let _db_path = app_data.join("asatest.db");
     let packages_dir = app_data.join("packages");
 
-    let db_size = std::fs::metadata(&db_path).map(|m| m.len()).unwrap_or(0);
+    let db_size = std::fs::metadata(&_db_path).map(|m| m.len()).unwrap_or(0);
     let packages_size = dir_size(&packages_dir);
 
     let conn = state.db.lock().map_err(|e| e.to_string())?;
@@ -57,7 +57,7 @@ pub fn storage_info(app: AppHandle, state: State<AppState>) -> Result<StorageInf
 #[tauri::command]
 pub fn backup_all(app: AppHandle, state: State<AppState>) -> Result<Vec<u8>, String> {
     let app_data = app.path().app_data_dir().map_err(|e| e.to_string())?;
-    let db_path = app_data.join("asatest.db");
+    let _db_path = app_data.join("asatest.db");
     let packages_dir = app_data.join("packages");
 
     let tmp = tempfile::tempdir().map_err(|e| e.to_string())?;
@@ -135,7 +135,7 @@ pub fn restore_backup(
             .map_err(|e| format!("ZIP decode failed: {}", e))?;
         for i in 0..archive.len() {
             let mut file = archive.by_index(i).map_err(|e| e.to_string())?;
-            let name = file.name().to_string();
+            let name = file.name().map_err(|e| e.to_string())?.to_string();
             if name.contains("..") || name.starts_with('/') {
                 return Err(format!("Path traversal: {}", name));
             }

@@ -361,27 +361,7 @@ pub fn validate_jsonl(raw: String) -> Result<serde_json::Value, String> {
     match jsonl_parser::parse_jsonl(&raw) {
         Ok(qs) => {
             let valid_count = qs.len();
-            let mut errors: Vec<String> = Vec::new();
-            for (i, q) in qs.iter().enumerate() {
-                let mut q_errs = Vec::new();
-                let fake_pkg = asatest_core::models::Package {
-                    id: "_validate".into(),
-                    nama: "Validate".into(),
-                    versi: "0.0.0".into(),
-                    tipe: PackageType::Soal,
-                    deskripsi: None,
-                    bahasa: None,
-                    tags: vec![],
-                    author: Default::default(),
-                    crypto: Default::default(),
-                    alur: vec![],
-                };
-                // Skip full package validation; validate each question individually via parse_jsonl.
-                let _ = fake_pkg;
-                let _ = q;
-                let _ = &mut q_errs;
-                let _ = i;
-            }
+            let errors: Vec<String> = Vec::new();
             Ok(serde_json::json!({
                 "ok": true,
                 "count": valid_count,
@@ -393,7 +373,9 @@ pub fn validate_jsonl(raw: String) -> Result<serde_json::Value, String> {
                 })).collect::<Vec<_>>()
             }))
         }
-        Err(e) => errors_to_result(&e),
+        Err(e) => {
+            errors_to_result(&e)
+        }
     }
 }
 

@@ -11,6 +11,7 @@ import {
 import { AppBar } from '../components/AppBar';
 import { save as saveDialog } from '@tauri-apps/plugin-dialog';
 import { writeFile } from '@tauri-apps/plugin-fs';
+import type { ReactElement } from 'react';
 import { useAppDispatch } from '../store/hooks';
 import { pushToast } from '../store/slices/uiSlice';
 
@@ -115,8 +116,8 @@ export function PackagePage() {
     navigate(`/step/${step.id}?pkg=${pkg.id}`);
   };
 
-  const renderTree = (node: TreeNode, depth = 0): JSX.Element[] => {
-    const out: JSX.Element[] = [];
+  const renderTree = (node: TreeNode, depth = 0): ReactElement[] => {
+    const out: ReactElement[] = [];
     for (const c of node.children) {
       if (c.step) {
         const s = c.step;

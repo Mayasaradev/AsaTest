@@ -47,8 +47,8 @@ jobs:
 
       - name: Ensure icons exist
         run: |
-          if [ ! -f src-tauri/icons/icon.png ]; then
-            echo "Icons not found, generating from SVG..."
+          if [ -f src-tauri/icons/icon.svg ]; then
+            echo "Generating icons from SVG..."
             npx tauri icon src-tauri/icons/icon.svg
           fi
 
@@ -97,8 +97,8 @@ jobs:
       - name: Ensure icons exist
         shell: bash
         run: |
-          if [ ! -f src-tauri/icons/icon.ico ]; then
-            echo "Icons not found, generating from SVG..."
+          if [ -f src-tauri/icons/icon.svg ]; then
+            echo "Generating icons from SVG..."
             npx tauri icon src-tauri/icons/icon.svg
           fi
 

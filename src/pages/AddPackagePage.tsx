@@ -243,7 +243,7 @@ function IndexTab({ onSuccess }: { onSuccess: () => void }) {
   );
 }
 
-function PasteTab({ onSuccess }: { onSuccess: () => void }) {
+function PasteTab({ onSuccess: _onSuccess }: { onSuccess: () => void }) {
   const dispatch = useAppDispatch();
   const [jsonl, setJsonl] = useState('');
   const [preview, setPreview] = useState<ValidateResult | null>(null);

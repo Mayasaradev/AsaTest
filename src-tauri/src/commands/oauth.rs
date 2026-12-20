@@ -2,7 +2,6 @@ use crate::db::AppState;
 use crate::models::TokenCache;
 use jiff::Timestamp;
 use rusqlite::params;
-use std::io::Read;
 use std::time::Duration;
 use tauri::State;
 use url::form_urlencoded;
@@ -147,7 +146,7 @@ fn obtain_auth_code(state: &str) -> Result<(String, u16), String> {
                 err
             );
             let resp = tiny_http::Response::from_string(html)
-                .with_header("Content-Type: text/html; charset=utf-8".parse().unwrap());
+                .with_header(tiny_http::Header::from_bytes(&b"Content-Type"[..], &b"text/html; charset=utf-8"[..]).unwrap());
             let _ = request.respond(resp);
             return Err(format!("OAuth denied: {}", err));
         }
@@ -167,7 +166,7 @@ fn obtain_auth_code(state: &str) -> Result<(String, u16), String> {
                     <p>Kamu sudah login. Silakan tutup tab ini dan kembali ke AsaTest.</p>\
                     </body></html>";
         let resp = tiny_http::Response::from_string(html)
-            .with_header("Content-Type: text/html; charset=utf-8".parse().unwrap());
+            .with_header(tiny_http::Header::from_bytes(&b"Content-Type"[..], &b"text/html; charset=utf-8"[..]).unwrap());
         let _ = request.respond(resp);
 
         return Ok((code, port));

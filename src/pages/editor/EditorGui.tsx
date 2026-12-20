@@ -16,7 +16,7 @@ import { QuestionModal } from './QuestionModal';
 
 export function EditorGui() {
   const dispatch = useAppDispatch();
-  const { meta, steps, files, expandedStepPath } = useAppSelector((s) => s.editor);
+  const { steps, files, expandedStepPath } = useAppSelector((s) => s.editor);
   const [modal, setModal] = useState<{ stepPath: string; idx: number; initial: Question | null } | null>(null);
 
   const addMateriStep = () => {
@@ -52,7 +52,7 @@ export function EditorGui() {
         </div>
       )}
 
-      {steps.map((step, idx) => {
+      {steps.map((step) => {
         const expanded = expandedStepPath === step.path;
         const content = files[step.path] ?? '';
         const questions = step.jenis === 'soal' ? parseJsonl(content) : [];

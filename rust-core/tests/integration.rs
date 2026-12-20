@@ -19,7 +19,7 @@ fn parse_sample_package_end_to_end() {
     let toml_str = std::fs::read_to_string(dir.join("config.toml")).expect("config.toml");
     let pkg = toml_parser::parse_toml(&toml_str).expect("parse toml");
     assert_eq!(pkg.id, "mandarin-hsk1");
-    assert_eq!(pkg.alur.len(), 2);
+    assert_eq!(pkg.alur.len(), 3);
 
     let mut all_questions = vec![];
     for step in &pkg.alur {
